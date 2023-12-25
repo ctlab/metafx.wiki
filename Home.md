@@ -545,26 +545,23 @@ Requires BandageNG installation. Here are instructions:
 export PATH=/path/to/BandageNG/:$PATH
 ```
 
-
-> Optionally: Requires SPAdes installation for de Bruijn graph construction (`--draw-graph`). Please follow their [installation instructions](https://github.com/ablab/spades#sec2)
-
 ~~~shell
 metafx bandage -w wd_bandage -f wd_unique -n 20
 ~~~
 
 **Input parameters**
 
-|parameter                           |description                    |
-|:-----------------------------------|:------------------------------|
-|**-w**, **--work-dir** &lt;dirname&gt;|working directory [default: workDir/]|
+|parameter                           |description                                                                                                                                                                                                                 |
+|:-----------------------------------|:---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+|**-w**, **--work-dir** &lt;dirname&gt;|working directory [default: workDir/]                                                                                                                                                                                       |
 |**-f**, **--feature-dir** &lt;dirname&gt;|directory containing folders with contigs for each category, feature_table.tsv and categories_samples.tsv files. Usually, it is workDir from other MetaFX modules (unique, stats, colored, metafast, metaspades) [mandatory]|
-|**--model** &lt;filename&gt;        |file with pre-trained classification model, obtained via 'fit' or 'cv' module ("workDir/rf_model.joblib" can be used) [optional, if set '-n', '-d', '-e' will be ignored]|
-|**-n**, **--n-estimators** &lt;int&gt;|number of estimators in classification model [optional]|
-|**-d**, **--max-depth** &lt;int&gt; |maximum depth of decision tree base estimator [optional]|
-|**-e**, **--estimator** [RF, ADA, GBDT]|classification model: RF – Random Forest, ADA – AdaBoost, GBDT – Gradient Boosted Decision Trees [optional, default: RF]|
-|**--draw-graph**                    |if TRUE performs de Bruijn graph construction by SPAdes to GFA format [default: False, requires SPAdes installation]|
-|**--gui**                           |if TRUE opens Bandage GUI and draw images. Does NOT work on servers with command line interface only [default: False]|
-|**--name** &lt;filename&gt;         |name of output file with tree model in text format in workDir [optional, default: tree_model]|
+|**--model** &lt;filename&gt;        |file with pre-trained classification model, obtained via 'fit' or 'cv' module ("workDir/rf_model.joblib" can be used) [optional, if set '-n', '-d', '-e' will be ignored]                                                   |
+|**-n**, **--n-estimators** &lt;int&gt;|number of estimators in classification model [optional]                                                                                                                                                                     |
+|**-d**, **--max-depth** &lt;int&gt; |maximum depth of decision tree base estimator [optional]                                                                                                                                                                    |
+|**-e**, **--estimator** [RF, ADA, GBDT]|classification model: RF – Random Forest, ADA – AdaBoost, GBDT – Gradient Boosted Decision Trees [optional, default: RF]                                                                                                    |
+|**--draw-graph**                    |if TRUE performs de Bruijn graph construction [default: False]                                                                                                                                                              |
+|**--gui**                           |if TRUE opens Bandage GUI and draw images. Does NOT work on servers with command line interface only [default: False]                                                                                                       |
+|**--name** &lt;filename&gt;         |name of output file with tree model in text format in workDir [optional, default: tree_model]                                                                                                                               |
 
 
 **Output files**
@@ -587,6 +584,66 @@ The resulting files can be visualised in BandageNG with the following steps:
 In our example we obtain the following result (with only 3 first steps possible):
 
 <img src="https://raw.githubusercontent.com/ctlab/metafx/master/img/examples/bandage.png" alt="bandage" height="600">
+
+
+### `metafx feature_analysis`
+
+Selects samples containing the feature of interest with abundance above the threshold and build local de Bruijn graphs independently for each sample around the feature with [MetaCherchant](https://github.com/ctlab/metacherchant). Resulting graphs can be further analyzed in multi-graph mode in [BandageNG](https://github.com/ctlab/BandageNG).
+
+> We need to put all reads file into one directory for this module. For example, we can use soft links.
+> ~~~shell
+> mkdir reads
+> ln -s `pwd`/test_data/3* reads/
+> ln -s `pwd`/test_data/4* reads/
+> ln -s `pwd`/test_data/test/* reads/       
+> ~~~
+
+
+~~~shell
+metafx feature_analysis -t 2 -m 4G -w wd_feat_analysis -k 21 -f wd_chisq/ -n A_15 -r reads/ --relab 0.5
+~~~
+
+**Input parameters**
+
+|parameter                           |description                                                                                                                                                                                                                 |
+|:-----------------------------------|:---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+|**-t**, **--threads** &lt;int&gt;   |number of threads to use [default: all]|
+|**-m**, **--memory** &lt;MEM&gt;    |memory to use (values with suffix: 1500M, 4G, etc.)  [default: 90% of free RAM]|
+|**-w**, **--work-dir** &lt;dirname&gt;|working directory [default: workDir/]|
+|**-k**, **--k** &lt;int&gt;         |k-mer size (in nucleotides, maximum value is 31) [mandatory]|
+|**-f**, **--feature-dir** &lt;dirname&gt;|directory containing folders with contigs for each category, feature_table.tsv and categories_samples.tsv files. Usually, it is workDir from other MetaFX modules (unique, stats, colored, metafast, metaspades) [mandatory]|
+|**-n**, **--feature-name** &lt;string&gt;|name of the feature of interest (should be one of the values from first column of feature_table.tsv) [mandatory]|
+|**-r**, **--reads-dir** &lt;dirname&gt;|directory containing files with reads for samples. FASTQ, FASTA, gzip- or bzip2-compressed [mandatory]|
+|**--relab** &lt;int&gt;             |minimal relative abundance of feature in sample to include sample for further analysis [optional, default: 0.1]|
+
+
+**Output files**
+
+|file                                |description                    |
+|:-----------------------------------|:------------------------------|
+|wd_feat_analysis/samples_list_feature_&lt;feature-name&gt;.txt|list of selected samples containing feature above threshold|
+|wd_feat_analysis/seq_feature_&lt;feature-name&gt;.fasta       |nucleotide sequence for feature in FASTA format|
+|wd_feat_analysis/graphs/                                 |directory with graphs for all selected samples|
+
+All de Bruijn graphs saved to `${w}/graphs/` can be visualised simultaneously in BandageNG.
+Such analysis requires BandageNG installation. Here are the instructions:
+
+1. Download the latest realised binary for your system (Linux or macOS): [https://github.com/ctlab/BandageNG/releases](https://github.com/ctlab/BandageNG/releases)
+2. Rename it to `BandageNG` and make it executable (`chmod u+x BandageNG`)
+3. Add the directory with `BandageNG` to PATH (For permanent use, add this line to your ~/.profile or ~/.bashrc file)
+```shell
+export PATH=/path/to/BandageNG/:$PATH
+```
+
+The resulting files can be visualised in BandageNG with the following steps ([detailed instructions](https://github.com/ctlab/BandageNG/wiki#multigraph-mode)):
+
+1. Open BandageNG program.
+2. _File → Load graphs from dir:_ select `wd_feat_analysis/graphs/` directory.
+3. In the left panel in _Graph drawing_ section click _Draw graph_ button. All de Bruijn graphs will be displayed.
+
+In our example we obtain the following result:
+
+<img src="https://raw.githubusercontent.com/ctlab/metafx/master/img/examples/bandage_multigraph.png" alt="bandage_multigraph" height="600">
 
 
 ## Helpful utilities
@@ -625,6 +682,22 @@ metafx extract_kmers -t 2 -m 4G -w wd_extract_kmers -k 21 \
 |wd_extract_kmers/stats/             |directory with k-mers statistics for each sample|
 
 
+### `python tax_to_csv.py`
+
+This script transform taxonomy annotation from [Kraken2](https://ccb.jhu.edu/software/kraken2/index.shtml) to CSV file for compatibility with [BandageNG](https://github.com/ctlab/BandageNG). Taxonomy can be visualised on de Bruijn graph as custom csv-data (please follow the [instructions](https://github.com/ctlab/BandageNG/wiki#csv-data)). 
+
+Briefly, input file should contain results from Kraken2 program called with `--use-names` parameter. To run this script [ete3](http://etetoolkit.org/) library is required.
+
+~~~shell
+python3 tax_to_csv.py --class-file=kraken_class.txt --res-file=graph.csv
+~~~
+
+**Input parameters**
+
+|parameter                        |description                              |
+|:------------------------------- |:--------------------------------------- |
+|**--class-file** &lt;int&gt;     | TXT input file with Kraken2 output data |
+|**--res-file** &lt;filename&gt;  | name of CSV output file |
 
 # Examples
 

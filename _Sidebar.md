@@ -19,5 +19,6 @@
     * [metafx bandage](https://github.com/ctlab/metafx/wiki#metafx-bandage)
   * [Helpful utilities](https://github.com/ctlab/metafx/wiki#helpful-utilities)
     * [metafx extract_kmers](https://github.com/ctlab/metafx/wiki#metafx-extract_kmers)
+    * [python tax_to_csv.py](https://github.com/ctlab/metafx/wiki#python-tax_to_csv.py)
 * [Examples](https://github.com/ctlab/metafx/wiki#examples)
   * [MetaFX tutorial](https://github.com/ctlab/metafx/wiki/MetaFX-tutorial)
