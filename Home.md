@@ -31,7 +31,7 @@ python -m pip install --upgrade pip
 pip install -r requirements.txt
 ```
 * [coreutils](https://www.gnu.org/software/coreutils/) required for macOS (e.g. `brew install coreutils`)
-* If you want to use `metafx metaspades` pipeline, you will also need [SPAdes](https://cab.spbu.ru/software/spades/) software. Please follow their [installation instructions](https://github.com/ablab/spades#sec2) (not recommended for first-time use).
+* If you want to use `metafx metaspades` pipeline, you will also need [SPAdes](https://github.com/ablab/spades) software. Please follow their [installation instructions](https://github.com/ablab/spades#sec2) (not recommended for first-time use).
 * If you want to use `metafx bandage` pipeline, you will also need [BandageNG](https://github.com/ctlab/BandageNG) software. Please follow [installation instructions in wiki](https://github.com/ctlab/metafx/wiki#metafx-bandage). Optionally, you may require SPAdes (see above).
 
 Scripts have been tested under *Ubuntu 18.04 LTS*, *Ubuntu 20.04 LTS*, *macOS 11 Big Sur*, and *macOS 12 Monterey*, and should generally work on Linux/macOS.
@@ -109,7 +109,7 @@ Example of the resulting heatmap with dendrogram:
 
 ### `metafx metaspades`
 
-Performs unsupervised feature extraction and distance estimation via metaSpades (https://cab.spbu.ru/software/meta-spades/)
+Performs unsupervised feature extraction and distance estimation via metaSpades (https://github.com/ablab/spades)
 
 > NB: Requires SPAdes installation. Please follow their [installation instructions](https://github.com/ablab/spades#sec2)
 
@@ -224,11 +224,11 @@ metafx chisq -t 2 -m 4G -w wd_chisq -k 21 -i test_data/sample_list.txt -n 1000
 
 |file                                |description                    |
 |:-----------------------------------|:------------------------------|
-|wd_stats/categories_samples.tsv|tab-separated file with 3 columns: &lt;category&gt;\t&lt;present_samples&gt;\t&lt;absent_samples&gt;|
-|wd_stats/samples_categories.tsv|tab-separated file with 2 columns: &lt;sample_name&gt;\t&lt;category&gt;                            |
-|wd_stats/feature_table.tsv     |tab-separated numeric features file: rows – features, columns – samples                             |
-|wd_stats/contigs_&lt;category&gt;/components.seq.fasta|contigs in FASTA format as features (suitable for annotation and biological interpretation)|
-|wd_stats/contigs_&lt;category&gt;/components-graph.gfa|de Bruijn graph of features in GFA format (suitable for visualisation in Bandage)|
+|wd_chisq/categories_samples.tsv|tab-separated file with 3 columns: &lt;category&gt;\t&lt;present_samples&gt;\t&lt;absent_samples&gt;|
+|wd_chisq/samples_categories.tsv|tab-separated file with 2 columns: &lt;sample_name&gt;\t&lt;category&gt;                            |
+|wd_chisq/feature_table.tsv     |tab-separated numeric features file: rows – features, columns – samples                             |
+|wd_chisq/contigs_&lt;category&gt;/components.seq.fasta|contigs in FASTA format as features (suitable for annotation and biological interpretation)|
+|wd_chisq/contigs_&lt;category&gt;/components-graph.gfa|de Bruijn graph of features in GFA format (suitable for visualisation in Bandage)|
 
 
 ### `metafx stats`

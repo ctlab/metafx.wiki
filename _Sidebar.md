@@ -23,3 +23,4 @@
     * [python tax_to_csv.py](https://github.com/ctlab/metafx/wiki#python-tax_to_csvpy)
 * [Examples](https://github.com/ctlab/metafx/wiki#examples)
   * [MetaFX tutorial](https://github.com/ctlab/metafx/wiki/MetaFX-tutorial)
+* [Документация (ru)](https://github.com/ctlab/metafx/wiki/Home_ru)
