@@ -24,7 +24,7 @@ export PATH=/path/to/metafx/bin:$PATH
 
 **Requirements:**
 * JRE 1.8 or higher
-* python3
+* python=3.9.5
 * python libraries listed in `requirements.txt` file. Can be installed using pip <br/>
 ```shell
 python -m pip install --upgrade pip

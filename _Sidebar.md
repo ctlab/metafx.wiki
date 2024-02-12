@@ -24,3 +24,5 @@
 * [Examples](https://github.com/ctlab/metafx/wiki#examples)
   * [MetaFX tutorial](https://github.com/ctlab/metafx/wiki/MetaFX-tutorial)
 * [Документация (ru)](https://github.com/ctlab/metafx/wiki/Home_ru)
+* [Использование (ru)](https://github.com/ctlab/metafx/wiki/Applications_ru)
+* [Примеры (ru)](https://github.com/ctlab/metafx/wiki/Examples_ru)
