@@ -363,6 +363,7 @@ metafx fit -w wd_fit -f wd_unique/feature_table.tsv -i wd_unique/samples_categor
 |:-----------------------------------|:------------------------------|
 |**-w**, **--work-dir** &lt;dirname&gt;|working directory [default: workDir/]|
 |**-f**, **--feature-table** &lt;filename&gt;|file with feature table in tsv format: rows – features, columns – samples ("workDir/feature_table.tsv" can be used) [mandatory]|
+|**-e**, **--estimator** [RF, XGB, Torch] |classification model: RF – scikit-learn Random Forest, XGB – XGBoost, Torch – PyTorch neural network, [optional, default: RF]|
 |**-i**, **--metadata-file** &lt;filename&gt;|tab-separated file with 2 values in each row: &lt;sample&gt;\t&lt;category&gt; ("workDir/samples_categories.tsv" can be used) [mandatory]|
 |**--name** &lt;filename&gt;         |name of output trained model in workDir [optional, default: rf_model]|
 

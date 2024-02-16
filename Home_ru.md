@@ -368,6 +368,7 @@ metafx fit -w wd_fit -f wd_unique/feature_table.tsv -i wd_unique/samples_categor
 |:-----------------------------------|:------------------------------|
 |**-w**, **--work-dir** &lt;dirname&gt;|рабочая директория [по умолчанию: workDir/]|
 |**-f**, **--feature-table** &lt;filename&gt;|файл-матрицы с численными значениями признаков: строки – признаки, столбцы – образцы (используйте "workDir/feature_table.tsv") [обязательно]|
+|**-e**, **--estimator** [RF, XGB, Torch] |классификатор: RF – scikit-learn Random Forest, XGB – XGBoost, Torch – PyTorch neural network, [необязательно, по умолчанию: RF]|
 |**-i**, **--metadata-file** &lt;filename&gt;|файл с 2 столбцами: &lt;sample_name&gt;\t&lt;category&gt; (используйте "workDir/samples_categories.tsv") [необязательно, по умолчанию: None]|
 |**--name** &lt;filename&gt;         |имя итоговой модели [необязательно, по умолчанию: rf_model]|
 
