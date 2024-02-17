@@ -702,7 +702,7 @@ python3 tax_to_csv.py --class-file=kraken_class.txt --res-file=graph.csv
 |**--res-file** &lt;filename&gt;  | имя выходного CSV файла |
 
 
-`python metaphlan_to_csv.py`
+### `python metaphlan_to_csv.py`
 
 Преобразует файл таксономической аннотации [MetaPhlAn2](https://github.com/biobakery/MetaPhlAn/wiki/MetaPhlAn2) в CSV формат для совместимости с [BandageNG](https://github.com/ctlab/BandageNG). Может быть визуализирована на графе де Брейна ([см. инструкцию](https://github.com/ctlab/BandageNG/wiki#csv-data)). 
 
