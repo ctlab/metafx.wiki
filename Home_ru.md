@@ -701,6 +701,31 @@ python3 tax_to_csv.py --class-file=kraken_class.txt --res-file=graph.csv
 |**--class-file** &lt;int&gt;     | результат работы Kraken2 |
 |**--res-file** &lt;filename&gt;  | имя выходного CSV файла |
 
+
+`python metaphlan_to_csv.py`
+
+Преобразует файл таксономической аннотации [MetaPhlAn2](https://github.com/biobakery/MetaPhlAn/wiki/MetaPhlAn2) в CSV формат для совместимости с [BandageNG](https://github.com/ctlab/BandageNG). Может быть визуализирована на графе де Брейна ([см. инструкцию](https://github.com/ctlab/BandageNG/wiki#csv-data)). 
+
+Входной файл содержит промежуточные результаты выравнивания MetaPhlAn2, получаемые например с помощью команды:
+
+~~~shell
+metaphlan2.py --input fasta --bowtie2db <path/to/db> -x mpa_v31_CHOCOPhlAn_201901 --nproc 8 --bowtie2out taxa_class.txt wd_unique/contigs_<category>/components.seq.fasta metaphlan2_res.tsv
+~~~
+
+Требуется билиотека [ete3](http://etetoolkit.org/).
+
+~~~shell
+python3 metaphlan_to_csv.py --class-file=taxa_class.txt --res-file=graph.csv
+~~~
+
+**Входные параметры**
+
+|параметр                        | описание                    |
+|:------------------------------- | :-------------------------- |
+|**--class-file** &lt;int&gt;     | результат работы MetaPhlAn2 |
+|**--res-file** &lt;filename&gt;  | имя выходного CSV файла     |
+
+
 # Примеры
 
 Минимальный пример представлен на странице [README](https://github.com/ctlab/metafx#examples).
