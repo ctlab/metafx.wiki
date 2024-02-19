@@ -26,7 +26,10 @@ export PATH=/path/to/metafx/bin:$PATH
 
 **Зависимости:**
 * JRE версии 1.8 или выше
-* python=3.9.5
+* python=3.9.5 (может быть удобно создать отдельное окружение conda для установки всех зависимостей)
+```shell
+conda create -n metafx_env python=3.9.5
+```
 * библиотеки python указаны в файле `requirements.txt` file. Они могут быть установлены с использованием pip <br/>
 ```shell
 python -m pip install --upgrade pip
