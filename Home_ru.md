@@ -20,7 +20,7 @@ cd metafx
 И добавить директорию в системную переменную `PATH`.
 
 ```shell
-export PATH=/path/to/metafx/bin:$PATH
+  export PATH=/path/to/metafx/bin:/path/to/metafx/bin/metafx-modules:/path/to/metafx/bin/metafx-scripts:$PATH
 ```
 > Для постоянного использования будет удобно добавить эту команду в файл ~/.profile или ~/.bashrc.
 

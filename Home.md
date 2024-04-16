@@ -18,7 +18,7 @@ cd metafx
 Then add MetaFX binary directory to path.
 
 ```shell
-export PATH=/path/to/metafx/bin:$PATH
+export PATH=/path/to/metafx/bin:/path/to/metafx/bin/metafx-modules:/path/to/metafx/bin/metafx-scripts:$PATH
 ```
 > For permanent use, add the above line to your ~/.profile or ~/.bashrc file.
 
