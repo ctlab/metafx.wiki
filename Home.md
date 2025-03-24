@@ -9,6 +9,16 @@ The idea behind **MetaFX** is to introduce the feature extraction algorithm spec
 
 # Installation
 
+## Conda
+
+To install MetaFX through conda run:
+
+```
+conda install -c bioconda metafx
+```
+
+## Manual
+
 To run MetaFX,  one need to clone repo with all binaries.
 
 ```shell
